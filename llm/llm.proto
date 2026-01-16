@@ -185,6 +185,12 @@ message TranscribeResponse {
   TranscribeResponseType transcribe = 1;
 }
 
+// Где если имя модели не задано, то будут возвращены все существующие
+// инструменты, а если задано, то доступные для неё
+message AvailableToolsRequest {
+  optional string model = 1;
+}
+
 // ============================================================================
 // СЕРВИС И RPC-МЕТОДЫ
 // ============================================================================
@@ -222,5 +228,5 @@ service Llm {
   // AvailableTools - получить список доступных инструментов/функций.
   // Принимает: пустой объект (Empty)
   // Возвращает: StringsListResponse со списком названий инструментов
-  rpc AvailableTools(google.protobuf.Empty) returns (StringsListResponse);
+  rpc AvailableTools(AvailableToolsRequest) returns (StringsListResponse);
 }
